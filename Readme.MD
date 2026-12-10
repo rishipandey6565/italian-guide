@@ -19,19 +19,22 @@ flowchart LR
 ```
 
 1. **Scraping (`epg_ripper.py`)**:
-   - Downloads XMLTV data (supports raw `.xml` and compressed `.xml.gz`).
-   - Filters channels based on [`filter.txt`](filter.txt).
-   - Converts UTC broadcast times to Italian local time (`Europe/Rome`).
-   - Filters schedules for **Today** and **Tomorrow**.
-   - Outputs minified per-channel JSON files in `schedule/` and a consolidated `all-channel.json` master file.
-   - Logs details to `scrape.log`.
+   - Downloads XMLTV data from `EPG_URLS` in priority order:
+     - **Primary**: `https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz`
+     - **Fallback**: `https://iptv-epg.org/files/epg-it.xml`
+   - Matches channel IDs (primary and `|`-separated fallback IDs) from [`filter.txt`](filter.txt) while preserving exact output channel/file names.
+   - Converts broadcast times to Italian local time (`Europe/Rome`).
+   - Extracts up to **7 days** of schedules starting from Today, preferring the primary source per channel/date and falling back to the secondary source when a channel or date is missing; empty dates are skipped.
+   - Extracts `category` (multiple `<category>` tags joined with `"/ "`), `release` (`<date>`), `episode` (`<episode-num>`), and `show_desc` (`<desc>` with leading `<episode-num>` prefixes stripped).
+   - Outputs minified per-channel JSON files in `schedule/` and a Today-only consolidated `schedule/all-channel.json` master file.
+   - Logs per-channel, per-day source usage to `scrape.log`.
 
 2. **Logo Optimization (`update_logos.py`)**:
    - Concurrently downloads show banners/logos using 32 worker threads.
    - Converts images to WebP format (`WEBP_QUALITY = 80`).
    - Saves images categorized into `downloaded-images/<channel-folder>/<show-slug>.webp`.
-   - Reuses existing images between individual channel schedules and the master `all-channel.json`.
-   - Rewrites image URLs in the JSON files to point to the Cloudflare CDN (`https://cdn.tv-programma.it/...`).
+   - Processes individual channel files first, then reuses existing images for `all-channel.json`.
+   - Rewrites `logo` URLs in the JSON files to the Cloudflare CDN (`https://cdn.tv-programma.it/...`), or `FALLBACK_LOGO_URL` (`https://tv-programma.it/wp-content/uploads/2026/02/sample-image.webp`) when a show has no logo or download fails.
    - Preserves minified JSON formatting by default to minimize bandwidth.
 
 3. **CI/CD Automation (`.github/workflows/merge-workflow.yml`)**:
@@ -47,29 +50,74 @@ flowchart LR
 
 ### 1. Channels (`filter.txt`)
 
-Configure channels in [`filter.txt`](filter.txt) using the `channel_id, channel_name` format:
+Configure channels in [`filter.txt`](filter.txt) using `primary_id [| fallback_id], channel_name`:
 
 ```txt
-# Format: channel_id, channel_name
-Sky.Crime.it, Sky Crime
-Sky.Investigation.it, Sky Investigation
-20.it, 20
-Rai.1.HD..101.it, Rai 1 HD  101
-TV8.HD.it, TV8 HD
+# Format: primary_id [| fallback_id], channel_name
+Sky.Crime.it | SkyCrime.it, Sky Crime
+Sky.Investigation.it | SkyInvestigation.it, Sky Investigation
+20.it | Mediaset20.it, 20
+Rai.1.HD..101.it | Rai1.it, Rai 1 HD  101
+TV8.HD.it | TV8.it, TV8 HD
 cielo.it, cielo
 ```
 
 - Lines starting with `#` are treated as comments.
-- Channel IDs must match the `id` attributes in the EPG XMLTV source.
+- Multiple IDs on the left of `,` are separated by `|` and checked in order so both primary and fallback XML sources map to the same channel name and JSON filename.
+
+#### Channel Reference Table (`filter.txt`)
+
+| # | Channel Name | Primary ID (`epg_ripper_IT1.xml.gz`) | Fallback ID (`epg-it.xml`) | Output JSON |
+| --- | --- | --- | --- | --- |
+| 1 | Sky Crime | `Sky.Crime.it` | `SkyCrime.it` | `schedule/Sky-Crime.json` |
+| 2 | Sky Investigation | `Sky.Investigation.it` | `SkyInvestigation.it` | `schedule/Sky-Investigation.json` |
+| 3 | Top Crime | `Top.Crime.it` | `TOPcrime.it` | `schedule/Top-Crime.json` |
+| 4 | cielo | `cielo.it` | `cielo.it` | `schedule/cielo.json` |
+| 5 | Virgin Radio | `Virgin.Radio.it` | — | `schedule/Virgin-Radio.json` |
+| 6 | VALUE 24 TV | `VALUE.24.TV.it` | — | `schedule/VALUE-24-TV.json` |
+| 7 | TV8 HD | `TV8.HD.it` | `TV8.it` | `schedule/TV8-HD.json` |
+| 8 | TRM h24 | `TRM.h24.it` | `TRMh24.it` | `schedule/TRM-h24.json` |
+| 9 | TOPcrime HD  168 | `TOPcrime.HD..168.it` | `TOPcrime.it` | `schedule/TOPcrime-HD-168.json` |
+| 10 | TGCom | `TGCom.it` | `TgCom24.it` | `schedule/TGCom.json` |
+| 11 | Milan TV | `Milan.TV.it` | `MilanTV.it` | `schedule/Milan-TV.json` |
+| 12 | Sky Sport Legend | `Sky.Sport.Legend.it` | `SkySportLegend.it` | `schedule/Sky-Sport-Legend.json` |
+| 13 | Sky Nature | `Sky.Nature.it` | `SkyNature.it` | `schedule/Sky-Nature.json` |
+| 14 | ACI Sport Tv | `ACI.Sport.Tv.it` | `ACISportTv.it` | `schedule/ACI-Sport-Tv.json` |
+| 15 | Sky Sport Max | `Sky.Sport.Max.it` | `SkySportMax.it` | `schedule/Sky-Sport-Max.json` |
+| 16 | Sky Sport Mix | `Sky.Sport.Mix.it` | — | `schedule/Sky-Sport-Mix.json` |
+| 17 | 27 Twentyseven | `27.Twentyseven.it` | `Mediaset27Twentyseven.it` | `schedule/27-Twentyseven.json` |
+| 18 | Sky Sport NBA | `Sky.Sport.NBA.it` | `SkySportNBA.it` | `schedule/Sky-Sport-NBA.json` |
+| 19 | 20 | `20.it` | `Mediaset20.it` | `schedule/20.json` |
+| 20 | Solocalcio | `Solocalcio.it.it` | — | `schedule/Solocalcio.json` |
+| 21 | Rete 4 | `Rete.4.it` | `Rete4.it` | `schedule/Rete-4.json` |
+| 22 | San Marino RTV | `San.Marino.RTV.it` | `SanMarinoRTV.it` | `schedule/San-Marino-RTV.json` |
+| 23 | Sky Arte | `Sky.Arte.it` | `SkyArte.it` | `schedule/Sky-Arte.json` |
+| 24 | Comedy Central | `Comedy.Central.it` | `ComedyCentral.it` | `schedule/Comedy-Central.json` |
+| 25 | MTV Music | `MTV.Music.it` | `MTVMusic.it` | `schedule/MTV-Music.json` |
+| 26 | Sky Cinema Action | `Sky.Cinema.Action.it` | `SkyCinemaAction.it` | `schedule/Sky-Cinema-Action.json` |
+| 27 | Boing | `Boing.it` | `Boing.it` | `schedule/Boing.json` |
+| 28 | Cartoonito | `Cartoonito.it` | `CARTOONITO.it` | `schedule/Cartoonito.json` |
+| 29 | RMC | `RMC.it` | `RadioMonteCarlo.it` | `schedule/RMC.json` |
+| 30 | Cine34 | `Cine34.it` | `Cine34.it` | `schedule/Cine34.json` |
+| 31 | Rai Premium  5025 | `Rai.Premium..5025.it` | `RaiPremium.it` | `schedule/Rai-Premium-5025.json` |
+| 32 | RAI Sport   227 | `RAI.Sport...227.it` | `RAISport.it` | `schedule/RAI-Sport-227.json` |
+| 33 | Sportitalia | `Sportitalia.it` | `Sportitalia.it` | `schedule/Sportitalia.json` |
+| 34 | Rai Yoyo  5043 | `Rai.Yoyo..5043.it` | `RaiYoyo.it` | `schedule/Rai-Yoyo-5043.json` |
+| 35 | Rai News 24  508 | `Rai.News.24..508.it` | `RaiNews.it` | `schedule/Rai-News-24-508.json` |
+| 36 | Rai 1 HD  101 | `Rai.1.HD..101.it` | `Rai1.it` | `schedule/Rai-1-HD-101.json` |
+| 37 | Rai Movie  5024 | `Rai.Movie..5024.it` | `RaiMovie.it` | `schedule/Rai-Movie-5024.json` |
+| 38 | Iris | `Iris.it` | `Iris.it` | `schedule/Iris.json` |
+| 39 | Super! | `Super!.it` | `Super!.it` | `schedule/Super.json` |
+| 40 | Giallo TV | `Giallo.TV.it` | `GIALLO.it` | `schedule/Giallo-TV.json` |
 
 ### 2. EPG Sources (`epg_ripper.py`)
 
-Add or update EPG XML/GZ feed URLs in the `EPG_URLS` list inside [`epg_ripper.py`](epg_ripper.py):
+Add or update EPG XML/GZ feed URLs in priority order in `EPG_URLS` inside [`epg_ripper.py`](epg_ripper.py):
 
 ```python
 EPG_URLS = [
     "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
-    # Add more URLs if needed
+    "https://iptv-epg.org/files/epg-it.xml",
 ]
 ```
 
@@ -90,14 +138,14 @@ Ensure the following repository secrets are configured in **Settings → Secrets
 
 ### Individual Channel Schedule (`schedule/<Channel-Slug>.json`)
 
-Contains schedule for Today and Tomorrow:
+Contains up to 7 days of schedules (omitting any empty dates):
 
 ```json
 {
   "channel_name": "Sky Crime",
   "days": [
     {
-      "date": "2026-10-15",
+      "date": "2026-12-10",
       "programs": [
         {
           "name": "Il crimine tra noi",
@@ -105,7 +153,9 @@ Contains schedule for Today and Tomorrow:
           "end": "00:05",
           "logo": "https://cdn.tv-programma.it/wp-content/uploads/downloaded-images/Sky-Crime/il-crimine-tra-noi.webp",
           "episode": "S1 E25",
-          "category": "Mondo e Tendenze"
+          "category": "Mondo e Tendenze/ Documentario",
+          "release": "2024",
+          "show_desc": "Descrizione del programma..."
         }
       ]
     }

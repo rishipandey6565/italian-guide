@@ -21,24 +21,30 @@ DAYS_AHEAD = 7
 
 def load_filter(filepath):
     """
-    Reads filter.txt and returns a dictionary mapping channel IDs to channel names.
-    Expects format: Channel.ID, Channel Name
+    Reads filter.txt and returns (allowed_channels, channel_entries):
+      - allowed_channels: dict mapping every channel ID -> list of channel names
+      - channel_entries: list of (c_ids_list, channel_name) in file order
+    Expects format: Channel.ID [| Fallback.ID ...], Channel Name
     """
     allowed_channels = {}
+    channel_entries = []
     if not os.path.exists(filepath):
         print(f"Error: {filepath} not found in the current directory.")
-        return allowed_channels
-        
+        return allowed_channels, channel_entries
+
     with open(filepath, 'r', encoding='utf-8') as f:
         for line in f:
             line = line.strip()
             if line and not line.startswith('#'):
                 parts = line.split(',', 1)
                 if len(parts) == 2:
-                    c_id = parts[0].strip()
-                    c_name = parts[1].strip()
-                    allowed_channels[c_id] = c_name
-    return allowed_channels
+                    raw_ids, c_name = parts[0].strip(), parts[1].strip()
+                    c_ids = [cid.strip() for cid in raw_ids.split('|') if cid.strip()]
+                    for c_id in c_ids:
+                        allowed_channels.setdefault(c_id, []).append(c_name)
+                    if c_ids:
+                        channel_entries.append((c_ids, c_name))
+    return allowed_channels, channel_entries
 
 def get_xml_root(url):
     """
@@ -95,27 +101,23 @@ def clean_description(desc_text, ep_text):
     return desc_text
 
 
-def parse_source_programs(root, allowed_channels):
+def parse_source_programs(root, allowed_channels, channel_entries):
     """
     Extracts programmes from an XMLTV root for channels in allowed_channels.
+    For each channel entry, picks the first ID in its ID list that has programs
+    in this XML so duplicate IDs in the same feed are never merged.
     Returns a dict: {channel_name: [program_data, ...]}.
     """
-    channel_id_map = {}
-    for channel in root.findall('channel'):
-        c_id = channel.get('id')
-        if c_id in allowed_channels:
-            channel_id_map[c_id] = allowed_channels[c_id]
+    xml_channel_ids = {channel.get('id') for channel in root.findall('channel') if channel.get('id')}
+    matched_xml_ids = xml_channel_ids & set(allowed_channels.keys())
+    print(f"Found {len(matched_xml_ids)} filtered channel IDs in XML.")
 
-    print(f"Found {len(channel_id_map)} filtered channels in XML.")
-
-    source_data = {}
+    by_id = {}
     count_progs = 0
     for prog in root.findall('programme'):
         channel_id = prog.get('channel')
-        if channel_id not in channel_id_map:
+        if channel_id not in matched_xml_ids:
             continue
-
-        channel_name_clean = channel_id_map[channel_id]
 
         start_utc = parse_xmltv_date(prog.get('start'))
         stop_utc = parse_xmltv_date(prog.get('stop'))
@@ -151,11 +153,18 @@ def parse_source_programs(root, allowed_channels):
             "show_desc": show_desc,
         }
 
-        source_data.setdefault(channel_name_clean, []).append(program_data)
+        by_id.setdefault(channel_id, []).append(program_data)
         count_progs += 1
 
-    for programs in source_data.values():
+    for programs in by_id.values():
         programs.sort(key=lambda x: x['start_dt'])
+
+    source_data = {}
+    for c_ids, ch_name in channel_entries:
+        for c_id in c_ids:
+            if by_id.get(c_id):
+                source_data[ch_name] = by_id[c_id]
+                break
 
     print(f"Extracted {count_progs} programs for filtered channels.")
     return source_data
@@ -205,7 +214,7 @@ def sanitize_filename(name):
     return clean_name
 
 def extract_schedule():
-    allowed_channels = load_filter(FILTER_FILE)
+    allowed_channels, channel_entries = load_filter(FILTER_FILE)
     if not allowed_channels:
         print(f"No channels loaded from {FILTER_FILE}. Exiting.")
         return
@@ -219,7 +228,7 @@ def extract_schedule():
             continue
 
         print(f"Parsing XML data from source {idx}...")
-        sources_data.append((idx, parse_source_programs(root, allowed_channels)))
+        sources_data.append((idx, parse_source_programs(root, allowed_channels, channel_entries)))
 
     if not sources_data:
         print("All EPG sources failed. Exiting.")
@@ -240,8 +249,8 @@ def extract_schedule():
     with open(LOG_FILE, 'w', encoding='utf-8') as log_f:
         log_f.write(f"--- Scrape Log: {now_italy.strftime('%Y-%m-%d %H:%M:%S')} ---\n\n")
 
-        for c_id, ch_name in allowed_channels.items():
-            log_f.write(f"[{ch_name} (ID: {c_id})]\n")
+        for c_ids, ch_name in channel_entries:
+            log_f.write(f"[{ch_name} (ID: {' | '.join(c_ids)})]\n")
 
             channel_schedule = {
                 "channel_name": ch_name,

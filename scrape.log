@@ -1,33 +1,33 @@
---- Scrape Log: 2026-12-10 21:35:18 ---
+--- Scrape Log: 2026-12-10 21:41:22 ---
 
-[Sky Crime (ID: Sky.Crime.it)]
+[Sky Crime (ID: Sky.Crime.it | SkyCrime.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 28 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 28 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 34 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 6 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 30 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 30 programs.
   -> Merged File Saved: schedule/Sky-Crime.json
 
-[Sky Investigation (ID: Sky.Investigation.it)]
+[Sky Investigation (ID: Sky.Investigation.it | SkyInvestigation.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 29 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 29 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 27 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 5 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 26 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 23 programs.
   -> Merged File Saved: schedule/Sky-Investigation.json
 
-[Top Crime (ID: Top.Crime.it)]
+[Top Crime (ID: Top.Crime.it | TOPcrime.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 31 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 30 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 28 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 2 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 29 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 29 programs.
   -> Merged File Saved: schedule/Top-Crime.json
 
 [cielo (ID: cielo.it)]
@@ -60,37 +60,37 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/VALUE-24-TV.json
 
-[TV8 HD (ID: TV8.HD.it)]
+[TV8 HD (ID: TV8.HD.it | TV8.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 27 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 28 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 24 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 5 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 27 programs.
   -> Merged File Saved: schedule/TV8-HD.json
 
-[TRM h24 (ID: TRM.h24.it)]
+[TRM h24 (ID: TRM.h24.it | TRMh24.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 60 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 60 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 61 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 17 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 62 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 60 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 60 programs.
   -> Merged File Saved: schedule/TRM-h24.json
 
-[TOPcrime HD  168 (ID: TOPcrime.HD..168.it)]
+[TOPcrime HD  168 (ID: TOPcrime.HD..168.it | TOPcrime.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 31 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 30 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 28 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 7 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 29 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 29 programs.
   -> Merged File Saved: schedule/TOPcrime-HD-168.json
 
-[TGCom (ID: TGCom.it)]
+[TGCom (ID: TGCom.it | TgCom24.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 50 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 49 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 36 programs.
@@ -100,7 +100,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/TGCom.json
 
-[Milan TV (ID: Milan.TV.it)]
+[Milan TV (ID: Milan.TV.it | MilanTV.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 13 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 1 programs.
   -> Day+2 (2026-12-12): SKIPPED - No programs scheduled for this date.
@@ -110,27 +110,27 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Milan-TV.json
 
-[Sky Sport Legend (ID: Sky.Sport.Legend.it)]
+[Sky Sport Legend (ID: Sky.Sport.Legend.it | SkySportLegend.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 23 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 21 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 20 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 6 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 21 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 21 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 28 programs.
   -> Merged File Saved: schedule/Sky-Sport-Legend.json
 
-[Sky Nature (ID: Sky.Nature.it)]
+[Sky Nature (ID: Sky.Nature.it | SkyNature.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 29 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 29 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 29 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 6 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 27 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 27 programs.
   -> Merged File Saved: schedule/Sky-Nature.json
 
-[ACI Sport Tv (ID: ACI.Sport.Tv.it)]
+[ACI Sport Tv (ID: ACI.Sport.Tv.it | ACISportTv.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 31 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 26 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 25 programs.
@@ -140,7 +140,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/ACI-Sport-Tv.json
 
-[Sky Sport Max (ID: Sky.Sport.Max.it)]
+[Sky Sport Max (ID: Sky.Sport.Max.it | SkySportMax.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 24 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 21 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 28 programs.
@@ -160,17 +160,17 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Sky-Sport-Mix.json
 
-[27 Twentyseven (ID: 27.Twentyseven.it)]
+[27 Twentyseven (ID: 27.Twentyseven.it | Mediaset27Twentyseven.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 29 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 27 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 23 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 2 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 23 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 23 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 23 programs.
   -> Merged File Saved: schedule/27-Twentyseven.json
 
-[Sky Sport NBA (ID: Sky.Sport.NBA.it)]
+[Sky Sport NBA (ID: Sky.Sport.NBA.it | SkySportNBA.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 27 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 26 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 20 programs.
@@ -180,14 +180,14 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Sky-Sport-NBA.json
 
-[20 (ID: 20.it)]
+[20 (ID: 20.it | Mediaset20.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 31 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 31 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 28 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 2 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 27 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 27 programs.
   -> Merged File Saved: schedule/20.json
 
 [Solocalcio (ID: Solocalcio.it.it)]
@@ -200,64 +200,64 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Solocalcio.json
 
-[Rete 4 (ID: Rete.4.it)]
+[Rete 4 (ID: Rete.4.it | Rete4.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 23 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 24 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 24 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 1 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 22 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 23 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 23 programs.
   -> Merged File Saved: schedule/Rete-4.json
 
-[San Marino RTV (ID: San.Marino.RTV.it)]
+[San Marino RTV (ID: San.Marino.RTV.it | SanMarinoRTV.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 33 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 31 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 28 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 3 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 32 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 31 programs.
   -> Merged File Saved: schedule/San-Marino-RTV.json
 
-[Sky Arte (ID: Sky.Arte.it)]
+[Sky Arte (ID: Sky.Arte.it | SkyArte.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 30 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 28 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 24 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 6 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 27 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 28 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 22 programs.
   -> Merged File Saved: schedule/Sky-Arte.json
 
-[Comedy Central (ID: Comedy.Central.it)]
+[Comedy Central (ID: Comedy.Central.it | ComedyCentral.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 63 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 37 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 40 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 11 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 38 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 37 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 38 programs.
   -> Merged File Saved: schedule/Comedy-Central.json
 
-[MTV Music (ID: MTV.Music.it)]
-  -> Today (2026-12-10): SKIPPED - No programs scheduled for this date.
-  -> Tomorrow (2026-12-11): SKIPPED - No programs scheduled for this date.
-  -> Day+2 (2026-12-12): SKIPPED - No programs scheduled for this date.
-  -> Day+3 (2026-12-13): SKIPPED - No programs scheduled for this date.
+[MTV Music (ID: MTV.Music.it | MTVMusic.it)]
+  -> Today (2026-12-10): SUCCESS [source 2] - Processed 8 programs.
+  -> Tomorrow (2026-12-11): SUCCESS [source 2] - Processed 25 programs.
+  -> Day+2 (2026-12-12): SUCCESS [source 2] - Processed 25 programs.
+  -> Day+3 (2026-12-13): SUCCESS [source 2] - Processed 17 programs.
   -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
   -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
-  -> FAILED - No data to save for any of the next 7 days.
+  -> Merged File Saved: schedule/MTV-Music.json
 
-[Sky Cinema Action (ID: Sky.Cinema.Action.it)]
+[Sky Cinema Action (ID: Sky.Cinema.Action.it | SkyCinemaAction.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 11 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 12 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 12 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 3 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 13 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 12 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 13 programs.
   -> Merged File Saved: schedule/Sky-Cinema-Action.json
 
 [Boing (ID: Boing.it)]
@@ -270,17 +270,17 @@
   -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 103 programs.
   -> Merged File Saved: schedule/Boing.json
 
-[Cartoonito (ID: Cartoonito.it)]
+[Cartoonito (ID: Cartoonito.it | CARTOONITO.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 128 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 131 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 119 programs.
   -> Day+3 (2026-12-13): SUCCESS [source 1] - Processed 7 programs.
-  -> Day+4 (2026-12-14): SKIPPED - No programs scheduled for this date.
-  -> Day+5 (2026-12-15): SKIPPED - No programs scheduled for this date.
-  -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
+  -> Day+4 (2026-12-14): SUCCESS [source 2] - Processed 135 programs.
+  -> Day+5 (2026-12-15): SUCCESS [source 2] - Processed 135 programs.
+  -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 134 programs.
   -> Merged File Saved: schedule/Cartoonito.json
 
-[RMC (ID: RMC.it)]
+[RMC (ID: RMC.it | RadioMonteCarlo.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 5 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 5 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 5 programs.
@@ -300,7 +300,7 @@
   -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 14 programs.
   -> Merged File Saved: schedule/Cine34.json
 
-[Rai Premium  5025 (ID: Rai.Premium..5025.it)]
+[Rai Premium  5025 (ID: Rai.Premium..5025.it | RaiPremium.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 20 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 22 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 16 programs.
@@ -310,7 +310,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Rai-Premium-5025.json
 
-[RAI Sport   227 (ID: RAI.Sport...227.it)]
+[RAI Sport   227 (ID: RAI.Sport...227.it | RAISport.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 23 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 27 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 22 programs.
@@ -330,7 +330,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Sportitalia.json
 
-[Rai Yoyo  5043 (ID: Rai.Yoyo..5043.it)]
+[Rai Yoyo  5043 (ID: Rai.Yoyo..5043.it | RaiYoyo.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 128 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 145 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 158 programs.
@@ -340,7 +340,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Rai-Yoyo-5043.json
 
-[Rai News 24  508 (ID: Rai.News.24..508.it)]
+[Rai News 24  508 (ID: Rai.News.24..508.it | RaiNews.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 72 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 74 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 70 programs.
@@ -350,7 +350,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Rai-News-24-508.json
 
-[Rai 1 HD  101 (ID: Rai.1.HD..101.it)]
+[Rai 1 HD  101 (ID: Rai.1.HD..101.it | Rai1.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 32 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 31 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 37 programs.
@@ -360,7 +360,7 @@
   -> Day+6 (2026-12-16): SKIPPED - No programs scheduled for this date.
   -> Merged File Saved: schedule/Rai-1-HD-101.json
 
-[Rai Movie  5024 (ID: Rai.Movie..5024.it)]
+[Rai Movie  5024 (ID: Rai.Movie..5024.it | RaiMovie.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 14 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 12 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 14 programs.
@@ -390,7 +390,7 @@
   -> Day+6 (2026-12-16): SUCCESS [source 2] - Processed 59 programs.
   -> Merged File Saved: schedule/Super.json
 
-[Giallo TV (ID: Giallo.TV.it)]
+[Giallo TV (ID: Giallo.TV.it | GIALLO.it)]
   -> Today (2026-12-10): SUCCESS [source 1] - Processed 20 programs.
   -> Tomorrow (2026-12-11): SUCCESS [source 1] - Processed 20 programs.
   -> Day+2 (2026-12-12): SUCCESS [source 1] - Processed 20 programs.
